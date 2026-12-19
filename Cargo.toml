@@ -1,0 +1,17 @@
+[package]
+name = "vic-fuel-price-exporter"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+hyper = { version = "1", default-features = false, features = ["full"] }
+tokio = { version = "1", default-features = false, features = ["full"] }
+http-body-util = { version = "0.1", default-features = false }
+hyper-util = { version = "0.1", default-features = false, features = ["full"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "logging", "brotli", "zlib"] }
+rustls-platform-verifier = { version = "0.7.1", default-features = false }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
