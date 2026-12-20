@@ -1,0 +1,49 @@
+FROM --platform=$BUILDPLATFORM rust:slim as build
+
+ARG BUILDPLATFORM
+
+WORKDIR /app
+
+ENV CARGO_HOME=/var/cache/cargo
+
+RUN dpkg --add-architecture arm64  &&\
+    dpkg --add-architecture amd64 && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+        musl-dev:amd64 \
+        musl-dev:arm64 \
+        musl-tools:amd64 && \
+    rm -rf /var/lib/apt/lists/* && \
+    mkdir /out
+    
+RUN rustup target add aarch64-unknown-linux-musl x86_64-unknown-linux-musl
+
+COPY Cargo.toml Cargo.lock ./
+# cargo fetch complains of no source
+RUN mkdir -p src && \
+    echo "fn main() {}" > src/main.rs
+
+RUN --mount=type=cache,target=/var/cache/cargo \
+    cargo fetch
+
+COPY . .
+RUN --mount=type=cache,target=/var/cache/cargo \
+    --mount=type=cache,target=/app/target/ \
+    cargo build --release --target aarch64-unknown-linux-musl --target x86_64-unknown-linux-musl && \
+    cp /app/target/x86_64-unknown-linux-musl/release/vic-fuel-price-exporter /out/amd64 && \
+    cp /app/target/aarch64-unknown-linux-musl/release/vic-fuel-price-exporter /out/arm64
+
+FROM scratch as final
+
+ARG TARGETARCH
+
+USER 65534:65534
+
+WORKDIR /app
+COPY --chown=65534: --from=build /out/$TARGETARCH vic-fuel-price-exporter
+
+EXPOSE 3000
+
+ENTRYPOINT ["/app/vic-fuel-price-exporter"]
+
+HEALTHCHECK CMD [ "/app/vic-fuel-price-exporter", "healthcheck" ]
