@@ -11,6 +11,7 @@ use crate::client::fetch_url;
 
 mod response;
 mod client;
+mod models;
 
 async fn healthcheck() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     fetch_url(Uri::from_static("http://localhost:3000/")).await.map(|_| ()).map_err(|err| {

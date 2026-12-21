@@ -1,0 +1,16 @@
+inputSpec: openapi.yaml
+generatorName: rust
+outputDir: .
+globalProperties:
+  models: ""
+  supportingFiles: mod.rs
+  modelDocs: "false"
+templateDir: ./openapi-templates
+
+useChrono: false
+typeMappings:
+  DateTime: jiff::Timestamp
+  date: jiff::civil::Date
+importMappings:
+  DateTime: jiff::Timestamp
+  date: jiff::civil::Date

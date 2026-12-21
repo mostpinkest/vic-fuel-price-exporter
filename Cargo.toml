@@ -10,6 +10,8 @@ http-body-util = { version = "0.1", default-features = false }
 hyper-util = { version = "0.1", default-features = false, features = ["full"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "logging", "brotli", "zlib"] }
 rustls-platform-verifier = { version = "0.7.1", default-features = false }
+deser = { version = "0.10.2", default-features = false, features = ["std", "io", "derive", "jiff"] }
+jiff = { version = "0.2.14", default-features = false, features = ["std"] }
 
 [profile.release]
 lto = true

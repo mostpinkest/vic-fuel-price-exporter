@@ -1,10 +1,10 @@
 use std::convert::Infallible;
 
-use http_body_util::{Full};
+use http_body_util::{BodyExt, Full};
 use hyper::body::Bytes;
 use hyper::{Method, Request, Response, StatusCode};
 
-use crate::client::{fetch_url};
+use crate::client::fetch_url;
 
 fn full<T: Into<Bytes>>(chunk: T) -> http_body_util::Full<hyper::body::Bytes> {
     Full::new(chunk.into())
@@ -28,9 +28,11 @@ fn upstream_unavailable(url: &str, err: String) -> Result<Response<Full<Bytes>>,
         .expect("Constant response won't error"))
 }
 
-pub async fn route_request(request: Request<hyper::body::Incoming>) -> Result<Response<Full<Bytes>>, Infallible> {
+pub async fn route_request(
+    request: Request<hyper::body::Incoming>,
+) -> Result<Response<Full<Bytes>>, !> {
     if request.method() != Method::GET {
-        return status_response(StatusCode::METHOD_NOT_ALLOWED)
+        return status_response(StatusCode::METHOD_NOT_ALLOWED);
     }
 
     match request.uri().path() {
@@ -46,15 +48,20 @@ fn livez() -> Result<Response<Full<Bytes>>, Infallible> {
 }
 
 async fn readyz() -> Result<Response<Full<Bytes>>, Infallible> {
-    let ping_url = "https://example.com/";    
+    let ping_url = "https://example.com/";
     let response = fetch_url(hyper::Uri::from_static(ping_url)).await;
 
     match response {
         Ok(_) => status_response(StatusCode::OK),
-        Err(err ) => upstream_unavailable(ping_url, err)
+        Err(err) => upstream_unavailable(ping_url, err),
     }
 }
 
 async fn metrics() -> Result<Response<Full<Bytes>>, Infallible> {
-    Ok(Response::new(Full::new(Bytes::from("Hello, World!"))))
+    let response  = fetch_url(hyper::Uri::from_static("https://example.com/")).await;
+
+    match response {
+        Ok(response) => Ok(Response::new(full(response.collect().await.unwrap().to_bytes()))),
+        Err(err) => return upstream_unavailable("https://example.com/", err),
+    }
 }
