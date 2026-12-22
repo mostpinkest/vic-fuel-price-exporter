@@ -2,7 +2,7 @@ use std::sync::OnceLock;
 
 use http_body_util::Empty;
 use hyper::body::{Body, Bytes, Incoming};
-use hyper::{Request, Response, header};
+use hyper::{Request, Response, Version, header};
 use hyper_util::rt::{TokioExecutor, TokioIo};
 use tokio::net::TcpStream;
 use tokio_rustls::rustls::pki_types::ServerName;
@@ -12,10 +12,9 @@ mod tls;
 static USER_AGENT: OnceLock<String> = OnceLock::new();
 
 pub fn user_agent() -> String {
-    USER_AGENT.get_or_init(|| {
-        format!("{}/{}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
-    })
-    .clone()
+    USER_AGENT
+        .get_or_init(|| format!("{}/{}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION")))
+        .clone()
 }
 
 pub fn authority(url: &hyper::Uri) -> String {
@@ -26,11 +25,27 @@ pub fn authority(url: &hyper::Uri) -> String {
     }
 }
 
-pub async fn fetch_url(url: hyper::Uri) -> Result<Response<Incoming>, String> {
-    let request = Request::builder()
-        .uri(url.clone())
+pub fn request_builder(url: &hyper::Uri) -> Result<hyper::http::request::Builder, String> {
+    let version = match url.scheme_str() {
+        Some("http") => Version::HTTP_11,
+        Some("https") => Version::HTTP_2,
+        _ => {
+            return Err(format!(
+                "Unsupported url scheme: {}",
+                url.scheme_str().unwrap_or_default()
+            ));
+        }
+    };
+
+    Ok(Request::builder()
+        .uri(url)
+        .version(version)
         .header(header::USER_AGENT, user_agent())
-        .header(header::HOST, authority(&url))
+        .header(header::HOST, authority(url)))
+}
+
+pub async fn fetch_url(url: hyper::Uri) -> Result<Response<Incoming>, String> {
+    let request = request_builder(&url)?
         .body(Empty::<Bytes>::new())
         .expect("Static request construction should be valid");
 

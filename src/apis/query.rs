@@ -1,12 +1,11 @@
 use http_body_util::{BodyExt, Empty};
 use hyper::{
-    Request, StatusCode, body::{Buf, Bytes}, header,
+    StatusCode, body::{Buf, Bytes},
 };
 use uuid::Uuid;
 
 use crate::{
-    apis::{BASE_PATH, default_api::Endpoint},
-    client::{authority, fetch, user_agent},
+    apis::{BASE_PATH, default_api::Endpoint}, client::{fetch, request_builder},
 };
 
 pub async fn fetch_endpoint<E: Endpoint>(_: E) -> Result<E::Response, String> {
@@ -14,11 +13,7 @@ pub async fn fetch_endpoint<E: Endpoint>(_: E) -> Result<E::Response, String> {
         .parse::<hyper::Uri>()
         .expect("Built-in URLs should be valid");
 
-    let request = Request::builder()
-        .uri(url.clone())
-        // .version(version)
-        .header(header::USER_AGENT, user_agent())
-        .header(header::HOST, authority(&url))
+    let request = request_builder(&url)?
         .header("x-transactionid", Uuid::new_v4().as_hyphenated().to_string())
         .body(Empty::<Bytes>::new())
         .expect("Static request construction should be valid");
