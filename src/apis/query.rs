@@ -47,7 +47,10 @@ pub fn handle_endpoint_error(status: StatusCode, body: &str) -> Response<Full<By
     }
 }
 
-pub async fn fetch_endpoint<E>(_: E) -> Result<E::Response, Response<Full<Bytes>>> where E: Endpoint {
+pub async fn fetch_endpoint<E>(_: E) -> Result<E::Response, Response<Full<Bytes>>>
+where
+    E: Endpoint,
+{
     let url = format!("{}{}", BASE_PATH, E::PATH)
         .parse::<hyper::Uri>()
         .map_err(|err| {

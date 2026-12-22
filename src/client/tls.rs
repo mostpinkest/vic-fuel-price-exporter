@@ -1,8 +1,8 @@
 extern crate alloc;
 use std::sync::OnceLock;
 
-use rustls_platform_verifier::BuilderVerifierExt as _;
 use alloc::sync::Arc;
+use rustls_platform_verifier::BuilderVerifierExt as _;
 use tokio_rustls::{
     TlsConnector,
     rustls::{client::ClientConfig, crypto::aws_lc_rs},
@@ -12,7 +12,7 @@ static TLS_CONNECTOR: OnceLock<TlsConnector> = OnceLock::new();
 
 pub fn tls_connector() -> &'static TlsConnector {
     TLS_CONNECTOR.get_or_init(|| {
-#[expect(clippy::expect_used, reason = "Statically generated config")]
+        #[expect(clippy::expect_used, reason = "Statically generated config")]
         let mut config = ClientConfig::builder_with_provider(aws_lc_rs::default_provider().into())
             .with_safe_default_protocol_versions()
             .expect("Default protocol versions should be built in")

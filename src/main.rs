@@ -31,12 +31,13 @@ mod client;
     clippy::option_option,
     reason = "Generated code"
 )]
+#[rustfmt::skip]
 mod models;
 mod server;
 
 use core::error::Error;
-use std::env;
 use core::net::SocketAddr;
+use std::env;
 
 use hyper::Uri;
 use hyper::server::conn::http1;

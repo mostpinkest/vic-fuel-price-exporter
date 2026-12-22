@@ -36,7 +36,10 @@ pub fn request_builder(url: &hyper::Uri) -> Result<request::Builder, String> {
         .header(header::HOST, authority))
 }
 
-#[expect(clippy::module_name_repetitions, reason = "Name is confusing without \"fetch\"")]
+#[expect(
+    clippy::module_name_repetitions,
+    reason = "Name is confusing without \"fetch\""
+)]
 pub async fn fetch_url(url: hyper::Uri) -> Result<Response<Incoming>, String> {
     let request = request_builder(&url)?
         .body(Empty::<Bytes>::new())
@@ -45,12 +48,11 @@ pub async fn fetch_url(url: hyper::Uri) -> Result<Response<Incoming>, String> {
     fetch(request).await
 }
 
-pub async fn fetch<B>(
-    request: hyper::Request<B>,
-) -> Result<Response<Incoming>, String>
+pub async fn fetch<B>(request: hyper::Request<B>) -> Result<Response<Incoming>, String>
 where
     <B as Body>::Error: Error + Send + Sync,
-    <B as Body>::Data: Send, B: Body + Send + Unpin + 'static,
+    <B as Body>::Data: Send,
+    B: Body + Send + Unpin + 'static,
 {
     match request.uri().scheme_str() {
         Some("http") => fetch_http(request).await,
@@ -62,12 +64,11 @@ where
     }
 }
 
-async fn fetch_http<B>(
-    request: hyper::Request<B>,
-) -> Result<Response<Incoming>, String>
+async fn fetch_http<B>(request: hyper::Request<B>) -> Result<Response<Incoming>, String>
 where
     <B as Body>::Error: Error + Send + Sync,
-    <B as Body>::Data: Send, B: Body + Send + 'static,
+    <B as Body>::Data: Send,
+    B: Body + Send + 'static,
 {
     let url = request.uri();
 
