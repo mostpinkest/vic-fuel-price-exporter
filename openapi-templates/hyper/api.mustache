@@ -1,4 +1,3 @@
-#![rustfmt::skip]
 use serde::de::DeserializeOwned;
 
 use crate::models;

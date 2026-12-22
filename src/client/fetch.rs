@@ -10,7 +10,7 @@ use tokio::net::TcpStream;
 use tokio::task::spawn;
 use tokio_rustls::rustls::pki_types::ServerName;
 
-use crate::client::request::{authority, user_agent};
+use crate::client::request::{USER_AGENT, authority};
 use crate::client::tls;
 
 pub fn request_builder(url: &hyper::Uri) -> Result<request::Builder, String> {
@@ -32,7 +32,7 @@ pub fn request_builder(url: &hyper::Uri) -> Result<request::Builder, String> {
     Ok(Request::builder()
         .uri(url)
         .version(version)
-        .header(header::USER_AGENT, user_agent())
+        .header(header::USER_AGENT, USER_AGENT)
         .header(header::HOST, authority))
 }
 
