@@ -4,17 +4,17 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-hyper = { version = "1", default-features = false, features = ["full"] }
-tokio = { version = "1", default-features = false, features = ["full"] }
+hyper = { version = "1", default-features = false, features = ["client", "server", "http1", "http2"] }
+tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread", "macros", "net"] }
 http-body-util = { version = "0.1", default-features = false }
-hyper-util = { version = "0.1", default-features = false, features = ["full"] }
+hyper-util = { version = "0.1", default-features = false, features = ["tokio"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "logging", "brotli", "zlib"] }
 rustls-platform-verifier = { version = "0.7.1", default-features = false }
-serde = { version = "1", default-features = false, features = ["std", "derive"] }
-jiff = { version = "1", default-features = false, features = ["std", "serde"] }
+serde = { version = "1", default-features = false, features = ["derive"] }
+jiff = { version = "1", default-features = false, features = ["serde"] }
 serde_json = { version = "1", default-features = false, features = ["std"] }
-serde_with = { version = "3", default-features = false, features = ["std", "jiff_1"] }
-uuid = { version = "1", default-features = false, features = ["std", "v4"] }
+serde_with = { version = "3", default-features = false}
+uuid = { version = "1", default-features = false, features = ["v4"] }
 
 [profile.release]
 lto = true

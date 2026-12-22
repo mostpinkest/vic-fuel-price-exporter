@@ -3,7 +3,7 @@
     clippy::restriction,
     clippy::pedantic,
     clippy::nursery,
-    // clippy::cargo // reenable later
+    clippy::cargo // reenable later
 )]
 #![allow(
     clippy::single_call_fn,
