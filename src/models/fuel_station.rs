@@ -9,26 +9,26 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FuelStation {
     /// Unique identifier for the fuel station.
-    #[deser(rename = "id")]
+    #[serde(rename = "id")]
     pub id: String,
     /// Display name of the fuel station.
-    #[deser(rename = "name")]
+    #[serde(rename = "name")]
     pub name: String,
     /// ID of the associated brand.
-    #[deser(rename = "brandId")]
+    #[serde(rename = "brandId")]
     pub brand_id: String,
     /// Physical address of the fuel station.
-    #[deser(rename = "address")]
+    #[serde(rename = "address")]
     pub address: String,
     /// Contact phone number.
-    #[deser(rename = "contactPhone", default, skip_serializing_if = Option::is_none)]
+    #[serde(rename = "contactPhone", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
     pub contact_phone: Option<Option<String>>,
-    #[deser(rename = "location")]
+    #[serde(rename = "location")]
     pub location: Box<models::FuelStationLocation>,
 }
 

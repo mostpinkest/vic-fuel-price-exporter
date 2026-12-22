@@ -9,14 +9,16 @@ use tokio::net::TcpListener;
 
 use crate::client::fetch_url;
 
-mod response;
+mod apis;
 mod client;
 mod models;
+mod response;
 
 async fn healthcheck() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    fetch_url(Uri::from_static("http://localhost:3000/")).await.map(|_| ()).map_err(|err| {
-        Box::from(err)
-    })
+    fetch_url(Uri::from_static("http://localhost:3000/"))
+        .await
+        .map(|_| ())
+        .map_err(|err| Box::from(err))
 }
 
 #[tokio::main]
@@ -26,8 +28,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     if let Some(subcommand) = subcommand {
         return match subcommand.as_str() {
             "healthcheck" => healthcheck().await,
-            _ => Err(Box::from(format!("Unknown command \"{subcommand}\"")))
-        }
+            _ => Err(Box::from(format!("Unknown command \"{subcommand}\""))),
+        };
     }
 
     let addr = SocketAddr::from(([127, 0, 0, 1], 3000));

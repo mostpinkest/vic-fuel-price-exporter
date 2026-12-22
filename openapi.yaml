@@ -193,7 +193,7 @@ components:
 
   parameters:
     TransactionIdentifier:
-      name: x-transaction-id
+      name: x-transactionid
       description: >
         Used for tracing/logging. Consumers are expected to generate a unique,
         random, UUID v4 for each request. While the system does not enforce

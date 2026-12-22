@@ -9,11 +9,11 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct BrandsResponse {
-    #[deser(rename = "brands")]
+    #[serde(rename = "brands")]
     pub brands: Vec<models::Brand>,
 }
 

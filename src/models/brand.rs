@@ -9,18 +9,18 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Brand {
     /// Unique identifier for the fuel brand.
-    #[deser(rename = "id")]
+    #[serde(rename = "id")]
     pub id: String,
     /// Name of the fuel brand.
-    #[deser(rename = "name")]
+    #[serde(rename = "name")]
     pub name: String,
     /// Classification of brand.
-    #[deser(rename = "type")]
+    #[serde(rename = "type")]
     pub r#type: Type,
 }
 
@@ -36,9 +36,9 @@ impl Brand {
 /// Classification of brand.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Type {
-    #[deser(rename = "major")]
+    #[serde(rename = "major")]
     Major,
-    #[deser(rename = "independent")]
+    #[serde(rename = "independent")]
     Independent,
 }
 

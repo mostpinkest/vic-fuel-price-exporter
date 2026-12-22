@@ -9,14 +9,14 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FuelType {
-    #[deser(rename = "id")]
+    #[serde(rename = "id")]
     pub id: models::FuelTypeCode,
     /// Display name of the fuel type.
-    #[deser(rename = "name")]
+    #[serde(rename = "name")]
     pub name: String,
 }
 

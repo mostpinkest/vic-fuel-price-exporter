@@ -9,20 +9,20 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FuelPriceItem {
-    #[deser(rename = "fuelType")]
+    #[serde(rename = "fuelType")]
     pub fuel_type: models::FuelTypeCode,
     /// Price per litre in **AUD cents**. One decimal place (e.g., 165.0 = $1.65). 
-    #[deser(rename = "price")]
+    #[serde(rename = "price", deserialize_with = "Option::deserialize")]
     pub price: Option<f64>,
     /// Whether this fuel type is currently available at the station. 
-    #[deser(rename = "isAvailable")]
+    #[serde(rename = "isAvailable")]
     pub is_available: bool,
     /// Time this fuel price was last updated (ISO 8601).
-    #[deser(rename = "updatedAt")]
+    #[serde(rename = "updatedAt")]
     pub updated_at: jiff::Timestamp,
 }
 

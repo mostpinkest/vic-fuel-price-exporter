@@ -9,12 +9,12 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 /// FuelPriceResponse : List of fuel stations and corresponding fuel prices.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FuelPriceResponse {
-    #[deser(rename = "fuelPriceDetails")]
+    #[serde(rename = "fuelPriceDetails")]
     pub fuel_price_details: Vec<models::FuelPriceDetails>,
 }
 

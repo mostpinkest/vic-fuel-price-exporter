@@ -1,23 +1,25 @@
 use std::convert::Infallible;
 
-use http_body_util::{BodyExt, Full};
-use hyper::body::Bytes;
+use http_body_util::Full;
+use hyper::body::{Bytes};
 use hyper::{Method, Request, Response, StatusCode};
 
+use crate::apis::fetch_endpoint;
+use crate::apis::GetFuelPrice;
 use crate::client::fetch_url;
 
 fn full<T: Into<Bytes>>(chunk: T) -> http_body_util::Full<hyper::body::Bytes> {
     Full::new(chunk.into())
 }
 
-fn status_response(status: StatusCode) -> Result<Response<Full<Bytes>>, Infallible> {
+pub fn status_response(status: StatusCode) -> Result<Response<Full<Bytes>>, Infallible> {
     Ok(Response::builder()
         .status(status)
         .body(full(status.canonical_reason().unwrap_or_default()))
         .expect("Constant status won't error"))
 }
 
-fn upstream_unavailable(url: &str, err: String) -> Result<Response<Full<Bytes>>, Infallible> {
+pub fn upstream_unavailable(url: &str, err: String) -> Result<Response<Full<Bytes>>, Infallible> {
     let msg = format!("Unable to connect to {url}: {err}");
 
     println!("{}", msg);
@@ -58,10 +60,13 @@ async fn readyz() -> Result<Response<Full<Bytes>>, Infallible> {
 }
 
 async fn metrics() -> Result<Response<Full<Bytes>>, Infallible> {
-    let response  = fetch_url(hyper::Uri::from_static("https://example.com/")).await;
+    let price_response = match fetch_endpoint(GetFuelPrice).await {
+        Ok(response) => response,
+        Err(err) => return upstream_unavailable("url", err)
+    };
 
-    match response {
-        Ok(response) => Ok(Response::new(full(response.collect().await.unwrap().to_bytes()))),
-        Err(err) => return upstream_unavailable("https://example.com/", err),
-    }
+    Ok(Response::builder()
+        .status(StatusCode::OK)
+        .body(full(serde_json::to_string(&price_response).unwrap()))
+        .expect("Constant response won't error"))
 }

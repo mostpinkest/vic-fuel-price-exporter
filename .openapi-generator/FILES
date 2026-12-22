@@ -1,3 +1,5 @@
+src/apis/default_api.rs
+src/apis/mod.rs
 src/models/brand.rs
 src/models/brands_response.rs
 src/models/fuel_price_details.rs

@@ -9,33 +9,33 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 /// FuelTypeCode : Fuel type code.
 /// Fuel type code.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum FuelTypeCode {
-    #[deser(rename = "U91")]
+    #[serde(rename = "U91")]
     U91,
-    #[deser(rename = "P95")]
+    #[serde(rename = "P95")]
     P95,
-    #[deser(rename = "P98")]
+    #[serde(rename = "P98")]
     P98,
-    #[deser(rename = "DSL")]
+    #[serde(rename = "DSL")]
     Dsl,
-    #[deser(rename = "PDSL")]
+    #[serde(rename = "PDSL")]
     Pdsl,
-    #[deser(rename = "E10")]
+    #[serde(rename = "E10")]
     E10,
-    #[deser(rename = "E85")]
+    #[serde(rename = "E85")]
     E85,
-    #[deser(rename = "B20")]
+    #[serde(rename = "B20")]
     B20,
-    #[deser(rename = "LPG")]
+    #[serde(rename = "LPG")]
     Lpg,
-    #[deser(rename = "LNG")]
+    #[serde(rename = "LNG")]
     Lng,
-    #[deser(rename = "CNG")]
+    #[serde(rename = "CNG")]
     Cng,
 
 }

@@ -9,17 +9,17 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 /// FuelPriceDetails : Price snapshot for a single fuel station.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FuelPriceDetails {
-    #[deser(rename = "fuelStation")]
+    #[serde(rename = "fuelStation")]
     pub fuel_station: Box<models::FuelStation>,
-    #[deser(rename = "fuelPrices")]
+    #[serde(rename = "fuelPrices")]
     pub fuel_prices: Vec<models::FuelPriceItem>,
     /// The most recent change to this station or any of its prices (ISO 8601). 
-    #[deser(rename = "updatedAt")]
+    #[serde(rename = "updatedAt")]
     pub updated_at: jiff::Timestamp,
 }
 

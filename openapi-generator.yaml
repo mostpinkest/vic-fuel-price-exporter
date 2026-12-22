@@ -5,8 +5,10 @@ globalProperties:
   models: ""
   supportingFiles: mod.rs
   modelDocs: "false"
+  apis: ""
 templateDir: ./openapi-templates
 
+library: hyper
 useChrono: false
 typeMappings:
   DateTime: jiff::Timestamp

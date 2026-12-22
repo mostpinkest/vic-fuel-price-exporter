@@ -1,24 +1,68 @@
+use std::sync::OnceLock;
+
 use http_body_util::Empty;
-use hyper::body::{Bytes, Incoming};
-use hyper::{Request, Response};
+use hyper::body::{Body, Bytes, Incoming};
+use hyper::{Request, Response, header};
 use hyper_util::rt::{TokioExecutor, TokioIo};
 use tokio::net::TcpStream;
 use tokio_rustls::rustls::pki_types::ServerName;
 
 mod tls;
 
+static USER_AGENT: OnceLock<String> = OnceLock::new();
+
+pub fn user_agent() -> String {
+    USER_AGENT.get_or_init(|| {
+        format!("{}/{}", env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"))
+    })
+    .clone()
+}
+
+pub fn authority(url: &hyper::Uri) -> String {
+    let host = url.host().expect("uri has no host");
+    match url.port() {
+        Some(port) => format!("{host}:{port}"),
+        None => host.to_string(),
+    }
+}
+
 pub async fn fetch_url(url: hyper::Uri) -> Result<Response<Incoming>, String> {
-    match url.scheme_str() {
-        Some("http") => fetch_http(url).await,
-        Some("https") => fetch_https(url).await,
+    let request = Request::builder()
+        .uri(url.clone())
+        .header(header::USER_AGENT, user_agent())
+        .header(header::HOST, authority(&url))
+        .body(Empty::<Bytes>::new())
+        .expect("Static request construction should be valid");
+
+    fetch(request).await
+}
+
+pub async fn fetch<B: Body + Send + Unpin + 'static>(
+    request: hyper::Request<B>,
+) -> Result<Response<Incoming>, String>
+where
+    <B as Body>::Error: std::error::Error + Send + Sync,
+    <B as Body>::Data: Send,
+{
+    match request.uri().scheme_str() {
+        Some("http") => fetch_http(request).await,
+        Some("https") => fetch_https(request).await,
         _ => Err(format!(
             "Unsupported url scheme: {}",
-            url.scheme_str().unwrap_or_default()
+            request.uri().scheme_str().unwrap_or_default()
         )),
     }
 }
 
-async fn fetch_http(url: hyper::Uri) -> Result<Response<Incoming>, String> {
+async fn fetch_http<B: Body + Send + 'static>(
+    request: hyper::Request<B>,
+) -> Result<Response<Incoming>, String>
+where
+    <B as Body>::Error: std::error::Error + Send + Sync,
+    <B as Body>::Data: Send,
+{
+    let url = request.uri();
+
     let host = url.host().expect("uri has no host");
     let port = url.port_u16().unwrap_or(80);
 
@@ -40,21 +84,21 @@ async fn fetch_http(url: hyper::Uri) -> Result<Response<Incoming>, String> {
         }
     });
 
-    let authority = url.authority().unwrap().clone();
-
-    let req = Request::builder()
-        .uri(url)
-        .header(hyper::header::HOST, authority.as_str())
-        .body(Empty::<Bytes>::new())
-        .expect("Static request construction should be valid");
-
     sender
-        .send_request(req)
+        .send_request(request)
         .await
         .map_err(|err| format!("Could not send request to {}: {}", address, err))
 }
 
-async fn fetch_https(url: hyper::Uri) -> Result<Response<Incoming>, String> {
+async fn fetch_https<B: Body + Send + Unpin + 'static>(
+    request: hyper::Request<B>,
+) -> Result<Response<Incoming>, String>
+where
+    <B as Body>::Error: std::error::Error + Send + Sync,
+    <B as Body>::Data: Send,
+{
+    let url = request.uri();
+
     let host = url.host().expect("uri has no host");
     let port = url.port_u16().unwrap_or(443);
 
@@ -84,14 +128,8 @@ async fn fetch_https(url: hyper::Uri) -> Result<Response<Incoming>, String> {
         }
     });
 
-    // Create an HTTP request with an empty body and a HOST header
-    let req = Request::builder()
-        .uri(url)
-        .body(Empty::<Bytes>::new())
-        .expect("Static request construction should be valid");
-
     sender
-        .send_request(req)
+        .send_request(request)
         .await
         .map_err(|err| format!("Could not send request to {}: {}", address, err))
 }

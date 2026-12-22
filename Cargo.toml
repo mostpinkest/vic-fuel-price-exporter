@@ -10,8 +10,11 @@ http-body-util = { version = "0.1", default-features = false }
 hyper-util = { version = "0.1", default-features = false, features = ["full"] }
 tokio-rustls = { version = "0.26.6", default-features = false, features = ["aws_lc_rs", "logging", "brotli", "zlib"] }
 rustls-platform-verifier = { version = "0.7.1", default-features = false }
-deser = { version = "0.10.2", default-features = false, features = ["std", "io", "derive", "jiff"] }
-jiff = { version = "0.2.14", default-features = false, features = ["std"] }
+serde = { version = "1", default-features = false, features = ["std", "derive"] }
+jiff = { version = "1", default-features = false, features = ["std", "serde"] }
+serde_json = { version = "1", default-features = false, features = ["std"] }
+serde_with = { version = "3", default-features = false, features = ["std", "jiff_1"] }
+uuid = { version = "1", default-features = false, features = ["std", "v4"] }
 
 [profile.release]
 lto = true

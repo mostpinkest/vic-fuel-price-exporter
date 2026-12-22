@@ -9,15 +9,15 @@
  */
 
 use crate::models;
-use deser::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FuelStationLocation {
     /// Latitude.
-    #[deser(rename = "latitude")]
+    #[serde(rename = "latitude", deserialize_with = "Option::deserialize")]
     pub latitude: Option<f64>,
     /// Longitude.
-    #[deser(rename = "longitude")]
+    #[serde(rename = "longitude", deserialize_with = "Option::deserialize")]
     pub longitude: Option<f64>,
 }
 
