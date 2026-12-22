@@ -3,7 +3,7 @@ generatorName: rust
 outputDir: .
 globalProperties:
   models: ""
-  supportingFiles: mod.rs
+  supportingFiles: mod.rs,configuration.rs
   modelDocs: "false"
   apis: ""
 templateDir: ./openapi-templates

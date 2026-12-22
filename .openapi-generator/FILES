@@ -1,3 +1,4 @@
+src/apis/configuration.rs
 src/apis/default_api.rs
 src/apis/mod.rs
 src/models/brand.rs

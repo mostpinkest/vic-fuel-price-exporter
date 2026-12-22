@@ -2,21 +2,21 @@ use serde::de::DeserializeOwned;
 
 use crate::models;
 
-pub trait Endpoint {
-    type Response: DeserializeOwned;
-
-    const PATH: &'static str;
-}
-
 macro_rules! endpoint {
     ($name:ident, $path:literal, $response:ty) => {
         pub struct $name;
 
         impl Endpoint for $name {
-            type Response = $response;
             const PATH: &'static str = $path;
+            type Response = $response;
         }
     };
+}
+
+pub trait Endpoint {
+    const PATH: &'static str;
+
+    type Response: DeserializeOwned;
 }
 
 endpoint!(GetFuelBrands, "/fuel/reference-data/brands", models::BrandsResponse);

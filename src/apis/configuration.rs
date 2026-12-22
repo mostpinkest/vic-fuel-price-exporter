@@ -1,0 +1,1 @@
+pub const BASE_PATH: &str = "https://api.fuel.service.vic.gov.au/open-data/v1";

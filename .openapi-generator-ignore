@@ -2,3 +2,4 @@
 !src/models/**
 !src/apis/mod.rs
 !src/apis/default_api.rs
+!src/apis/configuration.rs
