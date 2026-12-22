@@ -95,7 +95,7 @@ where
 
     tokio::task::spawn(async move {
         if let Err(err) = conn.await {
-            println!("Connection failed: {:?}", err);
+            eprintln!("Connection failed: {:?}", err);
         }
     });
 
@@ -139,7 +139,7 @@ where
 
     tokio::task::spawn(async move {
         if let Err(err) = conn.await {
-            println!("Connection failed: {:?}", err);
+            eprintln!("Connection failed: {:?}", err);
         }
     });
 
