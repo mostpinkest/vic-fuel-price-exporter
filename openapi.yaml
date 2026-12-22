@@ -256,7 +256,6 @@ components:
 
         Recommendation: Retry 2 times with delay.
 
-
 security:
   - ConsumerIdentifier: []
 

@@ -11,6 +11,7 @@ use crate::client::fetch_url;
 
 mod apis;
 mod client;
+#[allow(unused, clippy::derivable_impls)]
 mod models;
 mod response;
 
@@ -18,7 +19,7 @@ async fn healthcheck() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     fetch_url(Uri::from_static("http://localhost:3000/"))
         .await
         .map(|_| ())
-        .map_err(|err| Box::from(err))
+        .map_err(Box::from)
 }
 
 #[tokio::main]
