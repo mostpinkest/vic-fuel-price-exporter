@@ -1,4 +1,4 @@
-use http_body_util::{BodyExt as _, Empty, Full};
+use http_body_util::{BodyExt as _, Empty};
 use hyper::{
     Response, StatusCode,
     body::{Buf, Bytes},
@@ -7,9 +7,7 @@ use hyper::{
 use uuid::Uuid;
 
 use crate::{
-    apis::{configuration::BASE_PATH, default_api::Endpoint},
-    client::fetch::{fetch, request_builder},
-    server::response::{ratelimit_with_message, status_with_message},
+    apis::{configuration::BASE_PATH, default_api::Endpoint}, client::fetch::{fetch, request_builder}, server::{ResponseBody, response::{ratelimit_with_message, status_with_message}},
 };
 
 fn buf_to_string(mut buf: impl Buf) -> String {
@@ -17,7 +15,7 @@ fn buf_to_string(mut buf: impl Buf) -> String {
     String::from_utf8(bytes.to_vec()).unwrap_or_default()
 }
 
-pub fn handle_endpoint_error(status: StatusCode, body: &str) -> Response<Full<Bytes>> {
+pub fn handle_endpoint_error(status: StatusCode, body: &str) -> Response<ResponseBody> {
     match status {
         StatusCode::BAD_REQUEST => status_with_message(
             StatusCode::INTERNAL_SERVER_ERROR,
@@ -47,7 +45,7 @@ pub fn handle_endpoint_error(status: StatusCode, body: &str) -> Response<Full<By
     }
 }
 
-pub async fn fetch_endpoint<E>(_: E) -> Result<E::Response, Response<Full<Bytes>>>
+pub async fn fetch_endpoint<E>(_: E) -> Result<E::Response, Response<ResponseBody>>
 where
     E: Endpoint,
 {

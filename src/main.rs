@@ -12,11 +12,13 @@
     clippy::implicit_return,
     clippy::missing_docs_in_private_items, // reenable later
     clippy::mod_module_files,
-    clippy::pub_use
+    clippy::pub_use,
+    clippy::ref_patterns
 )]
 
 mod apis;
 mod client;
+mod metrics;
 #[expect(
     unused,
     clippy::derivable_impls,

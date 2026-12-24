@@ -124,6 +124,7 @@ where
     let server_name = ServerName::try_from(host.to_owned())
         .map_err(|err| format!("Unable to resolve {address}: {err}"))?;
     let tls = connector
+        .await
         .connect(server_name, stream)
         .await
         .map_err(|err| format!("Could not open tls connection to {address}: {err}"))?;
