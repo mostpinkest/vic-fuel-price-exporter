@@ -4,16 +4,17 @@
     "prConcurrentLimit": 0,
     "timezone": "Australia/Melbourne",
     "semanticCommits": "enabled",
-    "schedule": ["* * * * 6"],
-    "groupName": "Dependencies",
     "minimumReleaseAge": "3 days",
     "packageRules": [
         {
             "schedule": ["* * * * *"],
             "automerge": true,
-            "matchDepTypes": ["devDependencies"],
             "matchUpdateTypes": ["patch", "minor"],
             "groupName": "Dependencies (non-major)"
+        },
+        {
+            "matchUpdateTypes": ["major"],
+            "schedule": ["* * * * 6"],
         },
     ]
 }
