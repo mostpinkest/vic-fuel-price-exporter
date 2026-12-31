@@ -6,16 +6,22 @@
     "timezone": "Australia/Melbourne",
     "semanticCommits": "enabled",
     "minimumReleaseAge": "3 days",
+    "schedule": ["* * * * 6"],
     "packageRules": [
         {
             "schedule": ["* * * * *"],
             "automerge": true,
-            "matchUpdateTypes": ["patch", "minor"],
-            "groupName": "Dependencies (non-major)"
-        },
-        {
-            "matchUpdateTypes": ["major"],
-            "schedule": ["* * * * 6"]
+            "matchUpdateTypes": [
+                "minor",
+                "patch",
+                "pin",
+                "pinDigest",
+                "digest",
+                "lockFileMaintenance",
+                "lockfileUpdate"
+            ],
+            "groupName": "Dependencies (non-major)",
+            "matchCurrentVersion": "!/^v?0/",
         }
     ]
 }
