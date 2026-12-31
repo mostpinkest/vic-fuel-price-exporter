@@ -68,11 +68,3 @@ jobs:
                   subject-name: ${{ env.REGISTRY_IMAGE }}
                   subject-digest: ${{ steps.build.outputs.digest }}
                   push-to-registry: true
-
-            - name: Generate artifact SBOM attestation
-              uses: actions/attest@v4.2.2
-              with:
-                  subject-name: ${{ env.REGISTRY_IMAGE }}
-                  subject-digest: ${{ steps.build.outputs.digest }}
-                  sbom-path: 'sbom.json'
-                  push-to-registry: true
