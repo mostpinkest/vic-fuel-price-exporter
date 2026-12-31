@@ -6,7 +6,9 @@ WORKDIR /app
 
 ENV CARGO_HOME=/var/cache/cargo
 
-RUN dpkg --add-architecture arm64  &&\
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    dpkg --add-architecture arm64 && \
     dpkg --add-architecture amd64 && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -14,9 +16,8 @@ RUN dpkg --add-architecture arm64  &&\
         musl-dev:arm64 \
         musl-tools:amd64 && \
     rm -rf /var/lib/apt/lists/* && \
-    mkdir /out
-    
-RUN rustup target add aarch64-unknown-linux-musl x86_64-unknown-linux-musl
+    mkdir /out && \
+    rustup target add aarch64-unknown-linux-musl x86_64-unknown-linux-musl
 
 COPY Cargo.toml Cargo.lock ./
 # cargo fetch complains of no source
