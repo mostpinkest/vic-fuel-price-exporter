@@ -51,9 +51,7 @@ async fn metrics() -> Response<ResponseBody> {
 
     let (tx, rx) = mpsc::channel::<String>(32);
 
-    tokio::spawn(async move {
-        generate::metrics(&price_response, &types_response, tx).await
-    });
+    tokio::spawn(async move { generate::metrics(&price_response, &types_response, tx).await });
 
     let stream = ReceiverStream::new(rx).map(|text| Ok(Frame::data(Bytes::from(text))));
 

@@ -7,7 +7,12 @@ use hyper::{
 use uuid::Uuid;
 
 use crate::{
-    apis::{configuration::BASE_PATH, default_api::Endpoint}, client::fetch::{fetch, request_builder}, server::{ResponseBody, response::{ratelimit_with_message, status_with_message}},
+    apis::{configuration::BASE_PATH, default_api::Endpoint},
+    client::fetch::{fetch, request_builder},
+    server::{
+        ResponseBody,
+        response::{ratelimit_with_message, status_with_message},
+    },
 };
 
 fn buf_to_string(mut buf: impl Buf) -> String {
