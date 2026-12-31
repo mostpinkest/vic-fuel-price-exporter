@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM rust:slim as build
+FROM --platform=$BUILDPLATFORM rust:slim AS build
 
 ARG BUILDPLATFORM
 
@@ -34,7 +34,7 @@ RUN --mount=type=cache,target=/var/cache/cargo \
     cp /app/target/x86_64-unknown-linux-musl/release/vic-fuel-price-exporter /out/amd64 && \
     cp /app/target/aarch64-unknown-linux-musl/release/vic-fuel-price-exporter /out/arm64
 
-FROM scratch as final
+FROM scratch AS final
 
 ARG TARGETARCH
 
