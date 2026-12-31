@@ -18,7 +18,7 @@ jobs:
     test:
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@v7.0.1
 
             - run: cargo build
             - parallel:
@@ -31,10 +31,20 @@ jobs:
             - test
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v7
+            - uses: actions/checkout@v7.0.1
 
             - run: cargo build --release
             - parallel:
                   - run: cargo test --release
                   - run: cargo clippy --release
                   - run: cargo fmt --all -- --check --release
+
+    build-container:
+        needs:
+            - test
+        permissions:
+            attestations: write
+            contents: read
+            id-token: write
+            packages: write
+        uses: ./.github/workflows/Container.yaml
