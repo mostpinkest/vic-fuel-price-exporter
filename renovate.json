@@ -1,6 +1,7 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": ["config:best-practices"],
+    "ignorePresets": [":maintainLockFilesWeekly"],
     "prConcurrentLimit": 0,
     "timezone": "Australia/Melbourne",
     "semanticCommits": "enabled",
@@ -14,7 +15,7 @@
         },
         {
             "matchUpdateTypes": ["major"],
-            "schedule": ["* * * * 6"],
-        },
+            "schedule": ["* * * * 6"]
+        }
     ]
 }
