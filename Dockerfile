@@ -1,4 +1,4 @@
-FROM --platform=$BUILDPLATFORM rust:slim AS build
+FROM --platform=$BUILDPLATFORM rust:slim@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS build
 
 ARG BUILDPLATFORM
 
