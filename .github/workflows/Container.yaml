@@ -37,23 +37,6 @@ jobs:
                 username: ${{ github.actor }}
                 password: ${{ secrets.GITHUB_TOKEN }}
 
-            - name: Setup Mount Cache for Docker
-              uses: actions/cache@v6
-              id: cache
-              with:
-                  path: cache-mount
-                  key: ${{ runner.os }}-container-${{ hashFiles('Dockerfile') }}
-                  restore-keys: |
-                      ${{ runner.os }}-container-
-
-            - name: Inject Mount Cache into Docker
-              uses: reproducible-containers/buildkit-cache-dance@v3
-              with:
-                  builder: ${{ steps.buildx.outputs.name }}
-                  cache-dir: cache-mount
-                  dockerfile: Dockerfile
-                  skip-extraction: ${{ steps.cache.outputs.cache-hit }}
-
             - name: Docker Meta
               id: meta
               uses: docker/metadata-action@v6
@@ -76,8 +59,6 @@ jobs:
                   tags: ${{ steps.meta.outputs.tags }}
                   labels: ${{ steps.meta.outputs.labels }}
                   file: ./Dockerfile
-                  cache-from: type=gha
-                  cache-to: type=gha,mode=max
                   build-args: |
                       SOURCE_DATE_EPOCH=${{ env.TIMESTAMP }}
                   provenance: mode=max

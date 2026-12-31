@@ -20,17 +20,6 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
-            - name: Cache
-              uses: actions/cache@v6
-              with:
-                  path: |
-                      ~/.cargo/registry
-                      ~/.cargo/git
-                      target
-                  key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-                  restore-keys: |
-                    ${{ runner.os }}-cargo-
-
             - run: cargo build
             - parallel:
                   - run: cargo test
@@ -43,17 +32,6 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
-
-            - name: Cache
-              uses: actions/cache@v6
-              with:
-                  path: |
-                      ~/.cargo/registry
-                      ~/.cargo/git
-                      target
-                  key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
-                  restore-keys: |
-                    ${{ runner.os }}-cargo-
 
             - run: cargo build --release
             - parallel:
