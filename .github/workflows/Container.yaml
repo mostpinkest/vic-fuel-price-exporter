@@ -44,6 +44,8 @@ jobs:
                       type=semver,pattern={{major}}.{{minor}}
                       type=semver,pattern={{major}},enable=${{ !startsWith(github.ref, 'refs/tags/v0.') }}
                       type=sha,format=short
+              env:
+                  DOCKER_METADATA_ANNOTATIONS_LEVELS: manifest,index
 
             - name: Get Git commit timestamps
               run: echo "TIMESTAMP=$(git log -1 --pretty=%ct)" >> $GITHUB_ENV
